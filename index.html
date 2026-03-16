@@ -1,0 +1,99 @@
+<div class="container">
+<h1>🎁 A Special Gift For You 🎁</h1>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<p id="message">
+I just want to say something from my heart 💌 <br><br>
+
+In this short 4 months, you became a very special friend to me 🌸 <br>
+We had some ups and downs 🌦️ and a few misunderstandings 💭 <br>
+But even through all that, you were still there with me 🤝 <br><br>
+
+That truly means a lot to me ❤️ <br>
+Thank you for being part of my life ✨ <br>
+And for being such a good friend 💖 <br><br>
+
+Let's be friends forever 🌍🤗
+</p>
+</div>
+body{
+margin:0;
+padding:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:auto;
+position:relative;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+max-width:450px;
+margin:40px;
+}
+
+.gift{
+font-size:80px;
+cursor:pointer;
+transition:transform 0.3s;
+}
+
+.gift:hover{
+transform:scale(1.2);
+}
+
+#message{
+display:none;
+margin-top:20px;
+font-size:18px;
+line-height:1.6;
+color:#444;
+}
+
+/* Floating hearts */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+function openGift(){
+document.getElementById("message").style.display="block";
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,500);
